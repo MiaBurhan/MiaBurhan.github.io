@@ -1,0 +1,178 @@
+/* ==========================================================
+   style.css — ice-blue CRT portfolio
+   Everything inside .rig is sized in em and .rig's font-size comes from the
+   window size, so the whole monitor scales to fit: no page scrollbar, ever.
+   1 tokens · 2 page + snow · 3 monitor · 4 screen · 5 projects · 6 animations · 7 phones
+   ========================================================== */
+
+/* 1 — tokens */
+:root{
+  --g:#a8e0ff;   /* ice-blue phosphor */
+  --g2:#3f86b8;  /* glacier blue */
+  --bk:#02101c;  /* screen navy-black */
+  --sn:#fff;     /* snow-white accent */
+  --case:#d3e3ee;--hi:#f6fbff;--lo:#7f9bb0;--ink:#3f5a6c;--edge:#0b1722; /* frosted plastic */
+  --px:'Press Start 2P','Courier New',monospace;
+  --vt:'VT323','Courier New',monospace;
+  --H:100vh;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px); /* phone notches */
+}
+@supports (height:100dvh){:root{--H:100dvh}}
+*,::before,::after{box-sizing:inherit}
+
+/* 2 — page: nothing scrolls; pixel snow falls behind the monitor */
+html,body{height:100%;margin:0;overflow:hidden}
+html{background:radial-gradient(ellipse at 50% 35%,#16395c,#07111f 75%)}
+body{display:grid;place-items:center;color:var(--g);font:22px/1.2 var(--vt)}
+body::before,body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;animation:fall 16s steps(80) infinite}
+body::before{--t:220px;background-size:220px 220px;
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff,#0000),radial-gradient(2px 2px at 110px 90px,#cfeeff,#0000),radial-gradient(2px 2px at 180px 160px,#fff,#0000),radial-gradient(2px 2px at 60px 200px,#cfeeff,#0000)}
+body::after{--t:340px;background-size:340px 340px;animation-duration:9s;opacity:.8;
+  background-image:radial-gradient(3px 3px at 50px 70px,#fff,#0000),radial-gradient(3px 3px at 250px 40px,#fff,#0000),radial-gradient(3px 3px at 150px 260px,#cfeeff,#0000)}
+button{font-family:inherit}
+a{color:var(--sn)}
+:focus-visible{outline:3px dashed var(--sn);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* 3 — monitor: casing > bezel > curved glass > screen (the rig is 60em wide) */
+.rig{--W:min(98vw,1400px,calc((var(--H) - 20px)*1.22));width:60em;font-size:calc(var(--W)/60);
+  display:flex;flex-direction:column;align-items:center}
+.mon{position:relative;width:100%;padding:1.2em 2.2em 0;border-radius:2.2em 2.2em 1em 1em;
+  background:linear-gradient(160deg,#eaf3f9,#d3e3ee 55%,#b3c8d7);
+  box-shadow:inset .35em .35em 0 var(--hi),inset -.35em 0 0 var(--lo),0 0 0 .25em var(--edge),0 1.6em 4em #000c}
+/* forehead: nav keys on the top of the casing (notched pixel corners via 4 shadows) */
+.fore{display:flex;justify-content:center;gap:1.4em;margin-bottom:1em}
+.fore button{--n:0 -.25em var(--edge),0 .25em var(--edge),-.25em 0 var(--edge),.25em 0 var(--edge);
+  font:max(8px,.78em) var(--px);color:#10202c;background:var(--case);border:0;padding:.95em 1.3em;cursor:pointer;
+  box-shadow:var(--n),inset -.3em -.3em var(--lo),inset .3em .3em var(--hi)}
+.fore button:hover{background:#eaf4fb;transform:translateY(-.15em)}
+.fore button:active{transform:translateY(.15em)}
+.fore button[aria-current=page]{background:#8fd3ff;box-shadow:var(--n),inset .3em .3em #4a9fd4,inset -.3em -.3em #d4f0ff}
+.bezel{padding:1.2em;background:#1d2a37;border-radius:1.6em;
+  box-shadow:inset 0 0 0 .25em #0b1219,inset .4em .4em 0 .25em #060b10,0 .2em 0 var(--hi)}
+.glass{position:relative;overflow:hidden;aspect-ratio:16/10;background:#000;border-radius:2.8em/2.4em;box-shadow:0 0 0 .2em #000}
+/* Screen overlays sit above content, except for the avatar. */
+.track>section::after,#projects::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;
+  background:repeating-linear-gradient(0deg,#0000 0 2px,#0003 2px 4px),
+    radial-gradient(120% 80% at 30% 8%,#ffffff14,#0000 45%),radial-gradient(ellipse at 50% 50%,#0000 70%,#0005 100%)}
+/* slow rolling scanline band */
+.track>section::before,#projects::before{content:"";position:absolute;left:0;right:0;top:0;height:22%;z-index:5;pointer-events:none;
+  background:linear-gradient(#0000,#a8e0ff0a,#0000);animation:roll 8s linear infinite}
+.screen{position:absolute;inset:0;font-size:1.4em;background:radial-gradient(ellipse at 50% 40%,#0a2a44,var(--bk) 85%);
+  text-shadow:1px 0 #ff4a6a40,-1px 0 #4ab0ff38,0 0 6px #a8e0ff40;  /* RGB split + phosphor glow */
+  filter:brightness(var(--br,1))}
+.mon:not(.off) .screen{animation:on 1s ease-out}        /* power-on: a line expands and flickers */
+.mon.off .screen{opacity:0;animation:off .45s ease-in}  /* power-off: collapses to a line */
+
+/* chin: brand, LED, buttons, power switch */
+.chin{display:flex;align-items:center;justify-content:space-between;gap:.8em;padding:.9em .4em 1.1em;font:max(8px,.5em) var(--px);color:var(--ink)}
+.brand{font-weight:400;font-size:1.4em;letter-spacing:.15em;text-shadow:.1em .1em var(--hi)}
+.ctl{display:flex;align-items:flex-end;gap:2em}
+.c{display:flex;flex-direction:column;align-items:center;gap:.9em}
+.kn,.sw{border:0;padding:0;cursor:pointer;background:var(--lo);box-shadow:0 0 0 .4em var(--edge),inset .4em .4em #bfd2e0,inset -.4em -.4em var(--ink)}
+.kn{width:3.4em;height:2em}
+.kn:active{transform:translateY(.2em)}
+.sw{display:flex;width:4.4em;height:2.4em;padding:.5em}
+.sw::after{content:"";width:50%;height:100%;margin-left:auto;background:var(--hi)}
+.off .sw::after{margin-left:0;background:#6f8798}
+.led{display:inline-block;width:1.5em;height:1.5em;background:#7fdcff;box-shadow:0 0 0 .4em var(--edge),0 0 1.4em .3em #7fdcff}
+.off .led{background:#294a60;box-shadow:0 0 0 .4em var(--edge)}
+.neck{width:14em;height:1.6em;margin-top:-.1em;background:linear-gradient(90deg,var(--lo),#c5d6e3,var(--lo));clip-path:polygon(10% 0,90% 0,100% 100%,0 100%)}
+.foot{width:26em;height:1em;margin-top:-.1em;background:linear-gradient(#b3c8d7,#7f9bb0);border-radius:.4em .4em .15em .15em;
+  box-shadow:0 0 0 .2em var(--edge),0 1em 2.5em #000}
+
+/* 4 — screen content */
+.pane{position:absolute;inset:0;overflow:hidden;animation:flick 5s steps(1) infinite}
+.track{position:relative;height:100%;transition:transform .7s cubic-bezier(.7,0,.2,1)}   /* HOME <-> CONTACT slide */
+.track>section{position:relative;height:100%;padding:1em 1.4em;display:flex;flex-direction:column;align-items:flex-start;gap:.6em;overflow:hidden}
+.track>section>:first-child,.card>:first-child{margin-top:auto}   /* centre without ever clipping */
+.track>section>:last-child,.card>:last-child{margin-bottom:auto}
+p{margin:0;max-width:38em}
+h1,h2{font:400 .75em/1.5 var(--px);margin:0;color:var(--sn);overflow-wrap:anywhere}
+h1{font-size:1.4em}
+.sub{color:#cfeeff}
+.status{display:flex;align-items:center;gap:.5em;color:var(--sn)}
+.pulse{display:inline-block;width:.45em;height:.45em;background:var(--sn);box-shadow:0 0 .5em var(--sn);animation:blink 1.2s steps(1) infinite}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:1em}
+.art{padding:0em;border:.17em solid var(--g2);background:#04182a;box-shadow:.25em .25em 0 #0008}
+#avatar{position:relative;z-index:7}
+.sprite{display:block}
+.pg{fill:var(--g)}.pd{fill:var(--g2)}.pa{fill:var(--sn)}   /* sprite colours */
+.art svg,.head svg{filter:drop-shadow(.08em 0 #ff4a6a40) drop-shadow(-.08em 0 #4ab0ff33)}
+.div{align-self:stretch;height:.25em;background:repeating-linear-gradient(90deg,var(--g2) 0 .25em,#0000 .25em .5em)}  /* pixel divider */
+.cur{display:inline-block;width:.55em;height:.9em;margin-left:.15em;vertical-align:-.1em;background:var(--g);animation:blink 1s steps(1) infinite}
+.links{display:flex;flex-wrap:wrap;gap:.7em;margin-top:.2em}
+.btn,.arrow{--n:0 -.2em var(--g2),0 .2em var(--g2),-.2em 0 var(--g2),.2em 0 var(--g2);
+  color:var(--bk);text-decoration:none;text-shadow:none;background:var(--g);border:0;cursor:pointer;
+  box-shadow:var(--n),inset -.2em -.2em #2d6a97,inset .2em .2em #e4f6ff}
+.btn{display:inline-block;font:max(8px,.42em)/1 var(--px);padding:1.3em 1.4em}
+.btn.alt{background:#0c3550;color:var(--g)}
+.btn:hover,.btn.alt:hover,.arrow:hover{background:var(--sn);color:var(--bk)}
+.btn:active,.arrow:active{transform:translateY(.15em)}
+
+/* 5 — projects viewer + pixel arrows */
+#projects{display:flex;flex-direction:column;gap:.5em;padding:1em 1.4em 1.2em}
+.card{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:.6em}
+.meta{display:flex;justify-content:space-between;align-items:center;font:max(8px,.45em) var(--px);color:var(--g2)}
+.tag{color:var(--bk);background:var(--sn);padding:.5em .7em}
+.head{display:flex;align-items:center;gap:.7em}
+.tech{display:flex;flex-wrap:wrap;gap:.4em;list-style:none;margin:0;padding:0}
+.tech li{border:.1em solid var(--g2);padding:0 .4em}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:.5em}
+.arrow{display:grid;place-items:center;width:3.6em;height:2.8em;padding:0}
+.arrow .pg{fill:var(--bk)}
+.mid{display:flex;flex-direction:column;align-items:center;gap:.9em;font:max(8px,.45em) var(--px);text-align:center}
+.dots{display:flex;gap:.8em}
+.dot{width:1em;height:1em;padding:0;border:0;background:var(--g2);cursor:pointer}
+.dot[aria-current]{background:var(--sn)}
+.swap{animation:swap .4s steps(8)}   /* pixelated scan-in when the project changes */
+
+/* boot screen */
+.boot{position:absolute;inset:0;z-index:4;padding:1.5em;background:var(--bk);pointer-events:none}
+.bar{height:1.1em;margin-top:.8em;padding:.17em;border:.12em solid var(--g)}
+.bar i{display:block;width:0;height:100%;background:var(--g)}
+.mon:not(.off) .boot{animation:bootout .01s 1.8s forwards}
+.mon:not(.off) .bar i{animation:fill 1.2s .4s steps(12) both}
+
+/* 6 — animations */
+@keyframes on{0%{transform:scale(0,.004);filter:brightness(6)}30%{transform:scale(1,.004);filter:brightness(6)}
+  55%{transform:none;filter:brightness(2.5);opacity:.5}65%{opacity:1}70%{opacity:.6}80%,100%{opacity:1;filter:brightness(1)}}
+@keyframes off{0%{opacity:1}50%{opacity:1;transform:scale(1,.004);filter:brightness(6)}100%{opacity:1;transform:scale(0,.004);filter:brightness(6)}}
+@keyframes flick{0%,100%{opacity:1}91%{opacity:.94}93%{opacity:1}97%{opacity:.96}}
+@keyframes roll{from{transform:translateY(-110%)}to{transform:translateY(520%)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes fall{to{background-position:0 var(--t)}}
+@keyframes swap{from{clip-path:inset(0 0 100% 0);filter:brightness(2.2)}to{clip-path:inset(0);filter:none}}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes bootout{to{opacity:0;visibility:hidden}}
+
+/* FX button: plain screen without scanlines / glow */
+.nofx .track>section::before,.nofx #projects::before{display:none}
+.nofx .track>section::after,.nofx #projects::after{background:none}
+.nofx .screen{text-shadow:none}
+.nofx .pane{animation:none}
+.nofx .art svg,.nofx .head svg{filter:none}
+
+/* 7 — phones: the screen gets tall instead of tiny, and fills the window */
+@media (max-width:600px){
+  .rig{width:96vw;height:calc(var(--H) - 16px);font-size:13px}
+  .mon{height:100%;display:flex;flex-direction:column;padding:1em 1em 0}
+  .fore{gap:.7em}
+  .fore button{padding:.9em .8em}
+  .bezel{flex:1;min-height:0;padding:.6em}
+  .glass{height:100%;aspect-ratio:auto;border-radius:2.6em/2.2em}
+  .neck,.foot{display:none}
+}
+/* @media (prefers-reduced-motion:reduce){
+  *,::before,::after{animation:none!important;transition:none!important}
+  .boot{display:none}
+} */
+
+.avatar-photo {
+  display: block;
+  width: 5.7em;
+  height: 6em;
+  object-fit: cover;
+  image-rendering: pixelated;
+}

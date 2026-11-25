@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mia Burhan</title>
+<meta name="description" content="Portfolio of Burhan, a software engineering student and Python developer.">
+<meta name="theme-color" content="#07111f">
+<!-- <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23a8e0ff' d='M0 0h8v6H0zM3 6h2v1H3zM2 7h4v1H2z'/%3E%3Cpath fill='%2302101c' d='M1 1h6v4H1z'/%3E%3C/svg%3E"> -->
+ <link rel="icon" type="image/png" href="/images/favicon.png?v=2">
+<!-- Fonts from Google Fonts; css/style.css defines monospace fallbacks -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<!-- Brython: a Python interpreter for the browser (free CDN, pinned version) -->
+<script src="https://cdn.jsdelivr.net/npm/brython@3.12.4/brython.min.js"></script>
+</head>
+<body onload="brython()">
+<div class="rig">
+<main class="mon" id="mon">
+
+  <!-- Forehead: the nav keys sit on the monitor's top bezel -->
+  <nav class="fore" aria-label="Main">
+    <button data-view="home" aria-current="page">HOME</button>
+    <button data-view="projects">PROJECTS</button>
+    <button data-view="contact">CONTACT ME</button>
+  </nav>
+
+  <div class="bezel"><div class="glass"><div class="screen">
+
+    <!-- MAIN PAGE: Home + Contact slide smoothly inside one track (no scrolling) -->
+    <div class="pane" id="main"><div class="track">
+      <section id="home">
+        <div class="hero">
+          <div class="art" id="avatar" role="img" aria-label="Pixel-art avatar of Burhan">
+            <img class="avatar-photo" src="images/burhan.jpeg" alt="">
+          </div>
+          <div>
+            <h1>Burhan</h1>
+            <p class="sub">Software Engineering Student | Python Scripter</p>
+          </div>
+        </div>
+        <div class="div"></div>
+        <!-- EDIT: your introduction -->
+        <p>&gt; I’m a Software Engineering student who likes turning ideas into small, practical tools. I write Python scripts and I’m learning how to build things securely.<span class="cur"></span></p>
+        <p class="status"><i class="pulse"></i>Currently exploring Web Automation &amp; Cybersecurity</p>
+        <div class="links">
+          <a class="btn" data-gh target="_blank" rel="https://github.com/MiaBurhan">GITHUB</a>
+          <a class="btn" data-li target="_blank" rel="https://www.linkedin.com/in/mian-muhammad-burhan-977512241/">LINKEDIN</a>
+          <button class="btn alt" data-go="projects">EXPLORE PROJECTS &gt;</button>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="art" id="mail-art" role="img" aria-label="Pixel-art envelope"></div>
+        <h2>LET’S CONNECT</h2>
+        <div class="div"></div>
+        <p>Got any problem, a project idea, or just want to say hi? My inbox is open drop me a message and let’s build something.</p>
+        <p>Email: <a id="email" href="#"></a></p>
+        <div class="links">
+          <a class="btn" data-gh target="_blank" rel="noopener">GITHUB</a>
+          <a class="btn" data-li target="_blank" rel="noopener">LINKEDIN</a>
+        </div>
+      </section>
+    </div></div>
+
+    <!-- PROJECTS: one project per page; Python fills #card from the PROJECTS list -->
+    <div class="pane" id="projects" hidden>
+      <div class="card" id="card" aria-live="polite"></div>
+      <div class="pager">
+        <button class="arrow" id="prev" aria-label="Previous project"></button>
+        <div class="mid"><span id="count"></span><div class="dots" id="dots"></div></div>
+        <button class="arrow" id="next" aria-label="Next project"></button>
+      </div>
+    </div>
+
+    <!-- Boot screen (pure CSS animation, hides itself) -->
+    <div class="boot" aria-hidden="true">
+      <!-- <p>BURHAN-OS v1.0<br>MEMORY CHECK ... OK<br> -->
+        LOADING PORTFOLIO<span class="cur"></span></p>
+      <div class="bar"><i></i></div>
+    </div>
+  </div></div></div>
+
+  <!-- Chin: LED + working buttons -->
+  <div class="chin">
+    <b class="brand">BURHAN-TRON</b>
+    <div class="ctl">
+      <div class="c"><i class="led"></i><small>PWR</small></div>
+      <div class="c"><button class="kn" id="brt" aria-label="Cycle screen brightness"></button><small>BRT</small></div>
+      <div class="c"><button class="kn" id="fx" aria-label="Toggle CRT effects"></button><small>FX</small></div>
+      <div class="c"><button class="sw" id="pwr" aria-label="Power switch" aria-pressed="true"></button><small>ON/OFF</small></div>
+    </div>
+  </div>
+</main>
+<div class="neck"></div><div class="foot"></div>
+</div>
+
+<!-- All behaviour is Python: py/main.py (it imports the data from py/projects.py) -->
+<script type="text/python" src="py/main.py"></script>
+</body>
+</html>
