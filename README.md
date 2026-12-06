@@ -1,4 +1,4 @@
-# Burhan — Ice-blue CRT Portfolio
+# Ice-blue CRT Style Portfolio
 
 A retro CRT-monitor portfolio with all of its logic written in **Python**. No build step, free on GitHub Pages.
 
@@ -14,17 +14,6 @@ Browsers can't run Python by themselves, so `index.html` loads [Brython](https:/
 interpreter for the browser) from the jsDelivr CDN, pinned to version 3.12.4. It then runs `py/main.py`.
 HTML and CSS stay because they are what the browser itself reads. The only JavaScript left is the
 Brython loader.
-
-## Deploy to https://MiaBurhan.github.io/
-1. On GitHub create a **public** repository named exactly `MiaBurhan.github.io`.
-2. Upload everything in this folder (keep the `css/` and `py/` folders) — or `git push` it.
-3. Repo → **Settings → Pages** → *Build and deployment* → **Deploy from a branch** → branch `main`, folder `/ (root)` → Save.
-4. Wait about a minute, then open https://MiaBurhan.github.io/
-
-## Make it yours
-- `py/projects.py` → `SITE`: set your real email, GitHub and LinkedIn URLs (marked `TODO`).
-- `py/projects.py` → `PROJECTS`: replace each placeholder description, tech list and repo link; delete `'placeholder': True`.
-- `index.html`: search for `EDIT` to change the intro text.
 
 ## Add a project
 Copy any dict inside `PROJECTS`, paste it at the end of the list and change the fields. Pages, dots and the
