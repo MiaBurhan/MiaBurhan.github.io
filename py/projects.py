@@ -4,7 +4,7 @@
 
 SITE = {
     'name': 'Burhan',
-    'email': 'burhancyber9@example.com',          # TODO: replace with your real email
+    'email': 'burhancyber9@gmail.com',          # TODO: replace with your real email
     'github': 'https://github.com/MiaBurhan',   # TODO: confirm your GitHub profile URL
     'linkedin': 'https://www.linkedin.com/in/mian-muhammad-burhan-977512241/',    # TODO: replace with your LinkedIn profile URL
 }
