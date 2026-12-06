@@ -6,7 +6,7 @@ SITE = {
     'name': 'Burhan',
     'email': 'burhancyber9@gmail.com',          # TODO: replace with your real email
     'github': 'https://github.com/MiaBurhan',   # TODO: confirm your GitHub profile URL
-    'linkedin': 'https://www.linkedin.com/in/mian-muhammad-burhan-977512241/',    # TODO: replace with your LinkedIn profile URL
+    'linkedin': 'https://www.linkedin.com/in/mia-burhan-977512241/',    # TODO: replace with your LinkedIn profile URL
 }
 
 # Each project: title, icon (a key of SPRITES), desc, tech list, github, demo.
