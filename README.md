@@ -28,6 +28,6 @@ Brython loads `py/main.py` over HTTP, so opening `index.html` by double-click wi
 then visit http://localhost:8000
 
 ## Notes
-- No scrollbars: the monitor is sized from the window, and `fit()` in `main.py` shrinks a screen's text if a long description would overflow.
+- The monitor stays sized to the window. If home, contact, or project content exceeds the CRT screen, that panel scrolls inside the screen without shrinking its text.
 - Monitor buttons: **BRT** cycles brightness · **FX** turns scanlines/glow on or off · **ON/OFF** powers the screen down and up.
 - Keyboard: ← / → change project while the Projects screen is open.

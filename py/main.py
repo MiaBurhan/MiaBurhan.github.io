@@ -32,15 +32,6 @@ def sprite(rows, k=0.4):
             f'height="{round(h * k, 2)}em" shape-rendering="crispEdges" aria-hidden="true">{body}</svg>')
 
 
-def fit(el):
-    """No scrollbars, no clipping: shrink the text until the content fits its box."""
-    el.style.fontSize = ''
-    size = float(window.getComputedStyle(el).fontSize[:-2])
-    while (el.scrollHeight > el.clientHeight + 1 or el.scrollWidth > el.clientWidth + 1) and size > 9:
-        size -= 1
-        el.style.fontSize = f'{size}px'
-
-
 # ---- 1. Static content from projects.py ----
 Q('#avatar').innerHTML = '<img class="avatar-photo" src="images/burhan.jpeg" alt="">'
 Q('#mail-art').innerHTML = sprite(SPRITES['mail'], 0.36)
@@ -102,7 +93,6 @@ def draw():
     for k, b in enumerate(QA('.dot')):
         b.bind('click', pick(k))
     swap()
-    fit(card)
 
 
 def go(step):
@@ -121,11 +111,6 @@ def mark(view):
         b.setAttribute('aria-current', 'page' if on else 'false')
 
 
-def refit():
-    for el in (Q('#home'), Q('#contact'), card):
-        fit(el)
-
-
 def show(view):
     on_projects = view == 'projects'
     main.hidden = on_projects
@@ -135,7 +120,6 @@ def show(view):
         swap()
     else:
         track.style.transform = 'translateY(-100%)' if view == 'contact' else 'none'
-    refit()
 
 
 def to(view):
@@ -183,9 +167,3 @@ Q('#fx').bind('click', lambda ev: mon.classList.toggle('nofx'))
 
 # ---- 5. Go ----
 draw()
-refit()
-window.addEventListener('resize', lambda ev: refit())
-try:
-    window.document.fonts.ready.then(lambda *args: refit())   # re-fit once the pixel fonts have loaded
-except Exception:
-    pass
